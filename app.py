@@ -6,21 +6,32 @@ from docx import Document
 import pandas as pd
 import streamlit as st
 
-# Configuração da página
-st.set_page_config(page_title="Docs Read - Corporate Agent", page_icon="💬", layout="centered")
+# Configuração da página e identidade visual OmniRead
+st.set_page_config(page_title="OmniRead - Corporate Document Intelligence", page_icon="📄", layout="centered")
 
-# Estilos
+# Estilos personalizados
 st.markdown("""
     <style>
     .stApp { background-color: #121212; }
-    div.stButton > button { background-color: #8C6D93 !important; color: white !important; width: 100% !important; }
+    div.stButton > button { background-color: #1f77b4 !important; color: white !important; width: 100% !important; }
     </style>
 """, unsafe_allow_html=True)
 
+# Carrega variáveis locais se existirem (.env)
 load_dotenv()
-client = genai.Client()
 
-st.title("💬 Docs Read - Agente Corporativo")
+# Recupera a chave da API com segurança (prioriza os segredos do Streamlit Cloud e fallback para .env)
+api_key = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
+
+if not api_key:
+    st.error("⚠️ A chave GEMINI_API_KEY não foi encontrada. Configure-a nos Secrets do Streamlit Cloud ou no arquivo .env local.")
+    st.stop()
+
+# Inicializa o cliente do Gemini com a chave explícita
+client = genai.Client(api_key=api_key)
+
+st.title("📄 OmniRead")
+st.caption("Inteligência de Documentos Corporativos")
 
 with st.sidebar:
     st.header("Configurações")
@@ -32,7 +43,7 @@ with st.sidebar:
 if "messages" not in st.session_state:
     st.session_state.messages = []
 
-# Upload e seleção de múltiplos formatos exigidos no challenge
+# Upload e seleção de múltiplos formatos
 os.makedirs("data", exist_ok=True)
 formatos_suportados = ["pdf", "docx", "xlsx", "xls", "csv", "txt", "md", "json", "html"]
 arquivo_enviado = st.file_uploader("Suba um documento interno", type=formatos_suportados)
@@ -45,7 +56,6 @@ if arquivo_enviado:
 # Lista todos os arquivos válidos na pasta data
 arquivos = [f for f in os.listdir("data") if any(f.endswith(ext) for ext in formatos_suportados)]
 doc_selecionado = st.selectbox("Selecione o arquivo para consulta:", arquivos)
-
 
 # Função inteligente para extrair texto de diferentes formatos
 @st.cache_data
@@ -73,7 +83,6 @@ def extrair_texto_arquivo(caminho_arquivo):
             return f.read()
 
     return ""
-
 
 if doc_selecionado:
     caminho_completo = os.path.join("data", doc_selecionado)
