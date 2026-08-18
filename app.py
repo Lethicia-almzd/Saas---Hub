@@ -9,18 +9,10 @@ import streamlit as st
 # Configuração da página e identidade visual OmniRead
 st.set_page_config(page_title="OmniRead - Corporate Document Intelligence", page_icon="📄", layout="centered")
 
-# Estilos personalizados
-st.markdown("""
-    <style>
-    .stApp { background-color: #121212; }
-    div.stButton > button { background-color: #1f77b4 !important; color: white !important; width: 100% !important; }
-    </style>
-""", unsafe_allow_html=True)
-
 # Carrega variáveis locais se existirem (.env)
 load_dotenv()
 
-# Recupera a chave da API com segurança (prioriza os segredos do Streamlit Cloud e fallback para .env)
+# Recupera a chave da API com segurança
 api_key = st.secrets.get("GEMINI_API_KEY") or os.getenv("GEMINI_API_KEY")
 
 if not api_key:
