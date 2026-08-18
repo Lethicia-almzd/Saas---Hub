@@ -1,0 +1,13 @@
+langchain
+langchain-core
+langchain-community
+langchain-google-genai
+python-dotenv
+pypdf
+python-docx
+pandas
+openpyxl
+google-genai
+streamlit
+unstructured
+markdown
