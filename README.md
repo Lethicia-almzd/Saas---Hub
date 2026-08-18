@@ -12,7 +12,7 @@ O **OmniRead** é uma solução de inteligência artificial voltada para o setor
 ---
 
 ## 🎥 Demonstração em Nuvem
-Acesse o agente em execução online: **[Clique aqui para acessar o OmniRead](https://omniread-ai.streamlit.app/))**
+Acesse o agente em execução online: **[Clique aqui para acessar o OmniRead](https://omniread-ai.streamlit.app/)**
 
 <img width="1589" height="941" alt="Captura de tela 2026-08-18 203545" src="https://github.com/user-attachments/assets/05a082f2-3c2c-4c77-8309-b683b78cc9e3" />
 
